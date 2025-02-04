@@ -51,7 +51,6 @@ public class LatestDateQuery
 
         LatestDateDTO latestDocument = mappedResults.get(0);
 
-        System.out.println(ticker + "Latest date: " + latestDocument.getDate());
         return latestDocument != null ? latestDocument.getDate() : null;
     }
 }
