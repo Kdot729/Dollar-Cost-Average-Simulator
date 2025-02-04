@@ -15,10 +15,10 @@ public class CompoundKeyQuery
     public static <Model> Query createCompoundKeyQuery(Model document)
     {
         Query query = new Query();
-        Class<?> modelClass = document.getClass();
-        Set<String> compoundKeyFields = getCompoundKeyFields(modelClass);
+        Class<?> documentClass = document.getClass();
+        Set<String> compoundKeyFields = getCompoundKeyFields(documentClass);
 
-        for (Field field : modelClass.getDeclaredFields())
+        for (Field field : documentClass.getDeclaredFields())
         {
             field.setAccessible(true);
 

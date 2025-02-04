@@ -4,9 +4,9 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 public class CollectionRepository
 {
-    public static <Model> String getCollectionName(Class<Model> modelClass)
+    public static <DocumentClass> String getCollectionName(Class<DocumentClass> documentClass)
     {
-        Document documentAnnotation = modelClass.getAnnotation(Document.class);
+        Document documentAnnotation = documentClass.getAnnotation(Document.class);
         if (documentAnnotation == null)
         {
             throw new IllegalArgumentException("The provided class is not annotated with @Document");

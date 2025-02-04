@@ -22,8 +22,8 @@ public class DocumentUpdater
     public boolean updateDocumentIfExists(Object newDocument, String collectionName, String ticker)
     {
         Query query = new Query(TickerCriteria.createTickerCriteria(ticker));
-        Class<?> modelClass = newDocument.getClass();
-        Object existingDocument = mongoTemplate.findOne(query, modelClass, collectionName);
+        Class<?> documentClass = newDocument.getClass();
+        Object existingDocument = mongoTemplate.findOne(query, documentClass, collectionName);
 
         if (existingDocument == null)
         {
