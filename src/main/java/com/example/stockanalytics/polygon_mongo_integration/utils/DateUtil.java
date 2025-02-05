@@ -9,7 +9,7 @@ import java.util.Date;
 public class DateUtil
 {
     private static final ZoneId UTC_ZONE_ID = ZoneId.of("UTC");
-    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    public static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final String DEFAULT_DATE = "2025-01-27";
 
     public static String getCurrentDate()
@@ -60,15 +60,20 @@ public class DateUtil
             {
                 LocalDate localDate = LocalDate.parse(listDateString, DATE_FORMATTER);
 
-                return Date.from(localDate.atStartOfDay(UTC_ZONE_ID).toInstant());
+                return convertLocalDateToDate(localDate);
             }
 
             catch (Exception error)
             {
-                error.printStackTrace();
+                return null;
             }
         }
 
         return null;
+    }
+
+    public static Date convertLocalDateToDate(LocalDate localDate)
+    {
+        return Date.from(localDate.atStartOfDay(UTC_ZONE_ID).toInstant());
     }
 }
