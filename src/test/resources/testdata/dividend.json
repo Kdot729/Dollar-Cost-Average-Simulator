@@ -1,0 +1,127 @@
+{
+    "results": [
+        {
+            "cash_amount": 1.09,
+            "currency": "USD",
+            "declaration_date": "2024-12-03",
+            "dividend_type": "CD",
+            "ex_dividend_date": "2024-12-16",
+            "frequency": 4,
+            "id": "Ea0f0a60597625ec7ebc2e5f558cf0edf90c104aef36d05e828377fa6be2e0641",
+            "pay_date": "2025-01-15",
+            "record_date": "2024-12-16",
+            "ticker": "DTE"
+        },
+        {
+            "cash_amount": 1.02,
+            "currency": "USD",
+            "declaration_date": "2024-06-20",
+            "dividend_type": "CD",
+            "ex_dividend_date": "2024-09-16",
+            "frequency": 4,
+            "id": "E541b5a3279e9d87722847f8ade627df1540f071c6e4c70d5245880d6b85184cc",
+            "pay_date": "2024-10-15",
+            "record_date": "2024-09-16",
+            "ticker": "DTE"
+        },
+        {
+            "cash_amount": 1.02,
+            "currency": "USD",
+            "declaration_date": "2024-05-02",
+            "dividend_type": "CD",
+            "ex_dividend_date": "2024-06-17",
+            "frequency": 4,
+            "id": "E8640591c96de8bc325ee393a0385351a0b2232ada780cd50c013a14530a85460",
+            "pay_date": "2024-07-15",
+            "record_date": "2024-06-17",
+            "ticker": "DTE"
+        },
+        {
+            "cash_amount": 1.02,
+            "currency": "USD",
+            "declaration_date": "2024-02-01",
+            "dividend_type": "CD",
+            "ex_dividend_date": "2024-03-15",
+            "frequency": 4,
+            "id": "E3b3999d4f25b74edb6144f97c041ad29ed5716b78fc20edd9cf027436f22f05b",
+            "pay_date": "2024-04-15",
+            "record_date": "2024-03-18",
+            "ticker": "DTE"
+        },
+        {
+            "cash_amount": 1.02,
+            "currency": "USD",
+            "declaration_date": "2023-12-08",
+            "dividend_type": "CD",
+            "ex_dividend_date": "2023-12-15",
+            "frequency": 4,
+            "id": "E084f9cdfd750d2160fc9dc2a55dc96c6ad1114a7163a2fe757f599a7cb44077c",
+            "pay_date": "2024-01-15",
+            "record_date": "2023-12-18",
+            "ticker": "DTE"
+        },
+        {
+            "cash_amount": 0.9525,
+            "currency": "USD",
+            "declaration_date": "2023-06-22",
+            "dividend_type": "CD",
+            "ex_dividend_date": "2023-09-15",
+            "frequency": 4,
+            "id": "Ee3227e642421a00d657d9fce1021e704ab082ef16ee9f9810c4bc3e4abff9012",
+            "pay_date": "2023-10-15",
+            "record_date": "2023-09-18",
+            "ticker": "DTE"
+        },
+        {
+            "cash_amount": 0.9525,
+            "currency": "USD",
+            "declaration_date": "2023-05-04",
+            "dividend_type": "CD",
+            "ex_dividend_date": "2023-06-15",
+            "frequency": 4,
+            "id": "E4677efc3c36e52a0f309c1748f6075fd67a14d4e03148e5a271e4d2ad1df5aa1",
+            "pay_date": "2023-07-15",
+            "record_date": "2023-06-19",
+            "ticker": "DTE"
+        },
+        {
+            "cash_amount": 0.9525,
+            "currency": "USD",
+            "declaration_date": "2023-02-02",
+            "dividend_type": "CD",
+            "ex_dividend_date": "2023-03-17",
+            "frequency": 4,
+            "id": "E414682138161659764c3a8adf3e0d6542a05bde0c796131eb839b837b245ba36",
+            "pay_date": "2023-04-15",
+            "record_date": "2023-03-20",
+            "ticker": "DTE"
+        },
+        {
+            "cash_amount": 0.9525,
+            "currency": "USD",
+            "declaration_date": "2022-11-10",
+            "dividend_type": "CD",
+            "ex_dividend_date": "2022-12-16",
+            "frequency": 4,
+            "id": "E95615eb05817864b1ee68819005a07976f82a969d7ff177202bbefa5560be7d6",
+            "pay_date": "2023-01-15",
+            "record_date": "2022-12-19",
+            "ticker": "DTE"
+        },
+        {
+            "cash_amount": 0.885,
+            "currency": "USD",
+            "declaration_date": "2022-06-23",
+            "dividend_type": "CD",
+            "ex_dividend_date": "2022-09-16",
+            "frequency": 4,
+            "id": "E5d8aedcfb6138429a661df3ff05e8174b734d3d181c80d6e8cf3b9d6cd8ee205",
+            "pay_date": "2022-10-15",
+            "record_date": "2022-09-19",
+            "ticker": "DTE"
+        }
+    ],
+    "status": "OK",
+    "request_id": "5c517fb7c31da8dca85b85714102bcc9",
+    "next_url": "https://api.polygon.io/v3/reference/dividends?cursor=YXA9MjAyMi0wNi0xNiZhcz1EVEUmbGltaXQ9MTAmb3JkZXI9ZGVzYyZzb3J0PWV4X2RpdmlkZW5kX2RhdGUmdGlja2VyPURURQ"
+}
