@@ -10,6 +10,7 @@ public class DateUtil
 {
     private static final ZoneId UTC_ZONE_ID = ZoneId.of("UTC");
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    private static final String DEFAULT_DATE = "2025-01-27";
 
     public static String getCurrentDate()
     {
@@ -19,9 +20,9 @@ public class DateUtil
 
     public static String formatDateWithTimezoneToDate(String formattedDateWithTimezone)
     {
-        if (formattedDateWithTimezone == null)
+        if (!isValidDateFormatWithTimezone(formattedDateWithTimezone))
         {
-            return "2025-01-27";
+            return DEFAULT_DATE;
         }
 
         try
@@ -33,9 +34,22 @@ public class DateUtil
 
         catch (DateTimeParseException error)
         {
-            error.printStackTrace();
-            return "2025-01-27";
+            return DEFAULT_DATE;
         }
+    }
+
+    private static boolean isValidDateFormatWithTimezone(String formattedDateWithTimezone)
+    {
+        if (formattedDateWithTimezone == null || formattedDateWithTimezone.isEmpty())
+        {
+            return false;
+        }
+    
+        // Pattern that defines a valid date format with timezone
+        String dateRegex = "^[A-Za-z]{3} [A-Za-z]{3} \\d{2} \\d{2}:\\d{2}:\\d{2} [A-Za-z]{3} \\d{4}$";
+        
+        // Check if the input matches the expected format (Mon Jan 01 12:34:56 UTC 2025)
+        return formattedDateWithTimezone.matches(dateRegex);
     }
 
     public static Date parseListDate(String listDateString)
