@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 
 import com.example.stockanalytics.polygon_mongo_integration.documents.AggregateBarDocument;
 import com.example.stockanalytics.polygon_mongo_integration.documents.DividendDocument;
+import com.example.stockanalytics.polygon_mongo_integration.documents.tickerDetail.TickerDetailDocument;
 
 import jakarta.annotation.PostConstruct;
 
@@ -30,6 +31,7 @@ public class MongoIndexConfig
     {
         createAggregateBarIndex();
         createDividendIndex();
+        createTickerDetailIndex();
     }
 
     private void createAggregateBarIndex()
@@ -49,6 +51,16 @@ public class MongoIndexConfig
                 .on(tickerKey, Sort.Direction.ASC)
                 .on("exDividendDate", Sort.Direction.ASC)
                 .named("ticker_ex_dividend_idx")
+        );
+    }
+
+    private void createTickerDetailIndex()
+    {
+        mongoTemplate.indexOps(TickerDetailDocument.class).ensureIndex(
+            new Index()
+                .on(tickerKey, Sort.Direction.ASC)
+                .on("listDate", Sort.Direction.ASC)
+                .named("ticker_list_date_idx")
         );
     }
 }

@@ -2,12 +2,17 @@ package com.example.stockanalytics.polygon_mongo_integration.documents.tickerDet
 
 import java.util.Date;
 
+import org.springframework.data.mongodb.core.index.CompoundIndex;
+import org.springframework.data.mongodb.core.index.CompoundIndexes;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import com.example.stockanalytics.polygon_mongo_integration.documents.TickerProvider;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 @Document(collection = "ticker_detail")
+@CompoundIndexes({
+    @CompoundIndex(name = "ticker_list_date_idx", def = "{'ticker': 1, 'listDate': 1}")
+})
 public class TickerDetailDocument implements TickerProvider
 {
     private String ticker;
