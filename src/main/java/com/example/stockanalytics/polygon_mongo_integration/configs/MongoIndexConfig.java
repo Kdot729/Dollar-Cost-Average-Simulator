@@ -6,9 +6,13 @@ import org.springframework.stereotype.Component;
 
 import com.example.stockanalytics.polygon_mongo_integration.documents.AggregateBarDocument;
 import com.example.stockanalytics.polygon_mongo_integration.documents.DividendDocument;
+import com.example.stockanalytics.polygon_mongo_integration.documents.TickerProvider;
 import com.example.stockanalytics.polygon_mongo_integration.documents.tickerDetail.TickerDetailDocument;
+import com.example.stockanalytics.polygon_mongo_integration.utils.IndexDefinition;
 
 import jakarta.annotation.PostConstruct;
+
+import java.util.List;
 
 import org.springframework.data.domain.Sort;
 
@@ -29,39 +33,33 @@ public class MongoIndexConfig
     @PostConstruct
     public void initIndexes()
     {
-        createAggregateBarIndex();
-        createDividendIndex();
-        createTickerDetailIndex();
+        createIndex(AggregateBarDocument.class, 
+                    List.of(
+                        new IndexDefinition(tickerKey, Sort.Direction.ASC),
+                        new IndexDefinition("date", Sort.Direction.ASC)
+                    ), 
+                    "ticker_date_idx");
+        
+        createIndex(DividendDocument.class, 
+                    List.of(
+                        new IndexDefinition(tickerKey, Sort.Direction.ASC),
+                        new IndexDefinition("exDividendDate", Sort.Direction.ASC)
+                    ), 
+                    "ticker_ex_dividend_idx");
+        
+        createIndex(TickerDetailDocument.class, 
+                    List.of(
+                        new IndexDefinition(tickerKey, Sort.Direction.ASC),
+                        new IndexDefinition("listDate", Sort.Direction.ASC)
+                    ), 
+                    "ticker_list_date_idx");
     }
 
-    private void createAggregateBarIndex()
+    private void createIndex(Class<? extends TickerProvider> documentClass, List<IndexDefinition> fields, String indexName)
     {
-        mongoTemplate.indexOps(AggregateBarDocument.class).ensureIndex(
-            new Index()
-                .on(tickerKey, Sort.Direction.ASC)
-                .on("date", Sort.Direction.ASC)
-                .named("ticker_date_idx")
-        );
-    }
-
-    private void createDividendIndex()
-    {
-        mongoTemplate.indexOps(DividendDocument.class).ensureIndex(
-            new Index()
-                .on(tickerKey, Sort.Direction.ASC)
-                .on("exDividendDate", Sort.Direction.ASC)
-                .named("ticker_ex_dividend_idx")
-        );
-    }
-
-    private void createTickerDetailIndex()
-    {
-        mongoTemplate.indexOps(TickerDetailDocument.class).ensureIndex(
-            new Index()
-                .on(tickerKey, Sort.Direction.ASC)
-                .on("listDate", Sort.Direction.ASC)
-                .named("ticker_list_date_idx")
-        );
+        Index index = new Index();
+        fields.forEach(field -> index.on(field.getField(), field.getDirection()));
+        index.named(indexName);
+        mongoTemplate.indexOps(documentClass).ensureIndex(index);
     }
 }
-
