@@ -35,7 +35,6 @@ public class JsonUtil
 
         catch (IOException error)
         {
-            error.printStackTrace();
             return null;
         }
     }
