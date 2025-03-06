@@ -9,7 +9,10 @@ import com.example.stockanalytics.polygon_mongo_integration.utils.TestDataFileLo
 
 public class JsonUtilTestDataProvider
 {
-    static Stream<Arguments> provideJsonNodeUtilTestCasesForArrayResult()
+    private static final String COIN_TICKER = "COIN";
+    private static final String DTE_TICKER = "DTE";
+
+    public static Stream<Arguments> provideJsonNodeUtilTestCasesForArrayResult()
     {
         return Stream.of(
             Arguments.of((Supplier<String>) TestDataFileLoader::getAggregateBarJsonPath),
@@ -17,10 +20,19 @@ public class JsonUtilTestDataProvider
         );
     }
 
-    static Stream<Arguments> provideJsonNodeUtilTestCasesForObjectResult()
+    public static Stream<Arguments> provideJsonNodeUtilTestCasesForObjectResult()
     {
         return Stream.of(
             Arguments.of((Supplier<String>) TestDataFileLoader::getTickerDetailJsonPath)
+        );
+    }
+
+    public static Stream<Arguments> provideJsonNodeUtilTestCasesForTicker()
+    {
+        return Stream.of(
+            Arguments.of((Supplier<String>) TestDataFileLoader::getAggregateBarJsonPath, COIN_TICKER),
+            Arguments.of((Supplier<String>) TestDataFileLoader::getDividendJsonPath, DTE_TICKER),
+            Arguments.of((Supplier<String>) TestDataFileLoader::getTickerDetailJsonPath, COIN_TICKER)
         );
     }
 }
