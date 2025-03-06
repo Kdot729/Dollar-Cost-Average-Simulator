@@ -10,15 +10,16 @@ import com.example.stockanalytics.polygon_mongo_integration.utils.JsonUtil;
 import com.example.stockanalytics.polygon_mongo_integration.utils.TestFileLoader;
 import com.fasterxml.jackson.databind.JsonNode;
 
-import java.io.IOException;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public class ParseResponseTest
 {
+    private static final String TICKER_KEY = "ticker";
+
     @ParameterizedTest
     @MethodSource("com.example.stockanalytics.polygon_mongo_integration.utils.unit.json.JsonUtilTestDataProvider#provideJsonNodeUtilTestCasesForArrayResult")
-    void testParseResponseWithResultArray(Supplier<String> pathSupplier) throws IOException
+    public void testParseResponseWithResultArray(Supplier<String> pathSupplier)
     {
         // Arrange & Act & Assert
         parseAndAssertResponse(pathSupplier, JsonNode::isArray, "array");
@@ -26,27 +27,65 @@ public class ParseResponseTest
     
     @ParameterizedTest
     @MethodSource("com.example.stockanalytics.polygon_mongo_integration.utils.unit.json.JsonUtilTestDataProvider#provideJsonNodeUtilTestCasesForObjectResult")
-    void testParseResponseWithResultObject(Supplier<String> pathSupplier) throws IOException
+    public void testParseResponseWithResultObject(Supplier<String> pathSupplier)
     {
         // Arrange & Act & Assert
         parseAndAssertResponse(pathSupplier, JsonNode::isObject, "dictionary");
     }
 
-    private void parseAndAssertResponse(Supplier<String> pathSupplier, Predicate<JsonNode> nodeCondition, String expectedType) throws IOException
+    private void parseAndAssertResponse(Supplier<String> pathSupplier, Predicate<JsonNode> nodeCondition, String expectedType)
     {
-        // Arrange
-        String responseBody = TestFileLoader.loadTestData(pathSupplier.get());
-        
-        // Act
-        JsonNode resultNode = JsonUtil.parseResponse(responseBody);
+        // Arrange & Act
+        JsonNode resultNode = getParsedJsonNode(pathSupplier);
         
         // Assert
         assertNotNull(resultNode, "Result should not be null");
         assertTrue(nodeCondition.test(resultNode), "Result should be an " + expectedType);
     }
 
+    @ParameterizedTest
+    @MethodSource("com.example.stockanalytics.polygon_mongo_integration.utils.unit.json.JsonUtilTestDataProvider#provideJsonNodeUtilTestCasesForTicker")
+    public void validateTickerResponse(Supplier<String> pathSupplier, String expectedTicker)
+    {
+        // Act & Assert
+        JsonNode resultNode = getParsedJsonNode(pathSupplier);
+        JsonNode tickerNode = extractTickerNode(resultNode);
+
+        // Assert
+        assertNotNull(resultNode, getResultNodeNotNullMessage());
+        assertFalse(tickerNode.isMissingNode(), "Ticker node should exist");
+        assertEquals(expectedTicker, tickerNode.asText(), "Ticker value should be '" + expectedTicker + "'");
+    }
+
+    private JsonNode getParsedJsonNode(Supplier<String> pathSupplier)
+    {
+        // Arrange
+        String responseBody = TestFileLoader.loadTestData(pathSupplier.get());
+
+        // Act
+        return JsonUtil.parseResponse(responseBody);
+    }
+
+    private JsonNode extractTickerNode(JsonNode resultNode)
+    {
+        // Act & Assert
+        if (resultNode.isArray())
+        {
+            assertFalse(resultNode.isEmpty(), "Results array should not be empty");
+            return resultNode.get(0).path(TICKER_KEY);
+        }
+
+        // Act
+        return resultNode.path(TICKER_KEY);
+    }
+
+    private String getResultNodeNotNullMessage()
+    {
+        return "Results node should not be null";
+    }
+
     @Test
-    public void testParseResponseWithEmtpyResponse() throws IOException
+    public void testParseResponseWithEmtpyResponse()
     {
         // Act
         JsonNode resultNode = JsonUtil.parseResponse("{}");
@@ -56,7 +95,7 @@ public class ParseResponseTest
     }
 
     @Test
-    public void testParseResponseWithInvalidJson() throws IOException
+    public void testParseResponseWithInvalidJson()
     {
         // Act
         JsonNode resultNode = JsonUtil.parseResponse("{ invalid json }");
