@@ -12,7 +12,7 @@ import com.example.stockanalytics.polygon_mongo_integration.documents.TickerProv
 
 public class DocumentValidatorTest  
 {
-    private static final String exampleTicker = "MSFT";
+    private static final String MSFT_TICKER = "MSFT";
     @Test
     void testValidateDocumentWithNullDocument()
     {
@@ -34,7 +34,7 @@ public class DocumentValidatorTest
     void testValidateDocumentWithValidTickerProviderDocument()
     {
         // Arrange
-        TickerProvider validDocument = new MockTickerProvider(exampleTicker);
+        TickerProvider validDocument = new MockTickerProvider(MSFT_TICKER);
 
         // Act & Assert
         assertDoesNotThrow(() -> DocumentValidator.validateDocument(validDocument));
@@ -54,13 +54,13 @@ public class DocumentValidatorTest
     void testCheckIfTickerExistWithValidTicker()
     {
         // Arrange
-        TickerProvider validDocument = new MockTickerProvider(exampleTicker);
+        TickerProvider validDocument = new MockTickerProvider(MSFT_TICKER);
 
         // Act
         String ticker = DocumentValidator.checkIfTickerExist(validDocument);
 
         // Assert
-        assertEquals(exampleTicker, ticker);
+        assertEquals(MSFT_TICKER, ticker);
     }
 
     private void assertIllegalArgumentException(Executable action, String expectedMessage)
