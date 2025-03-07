@@ -8,7 +8,7 @@ import java.util.Date;
 
 public class DateUtil
 {
-    private static final ZoneId UTC_ZONE_ID = ZoneId.of("UTC");
+    public static final ZoneId UTC_ZONE_ID = ZoneId.of("UTC");
     public static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final String DEFAULT_DATE = "2025-01-27";
 
