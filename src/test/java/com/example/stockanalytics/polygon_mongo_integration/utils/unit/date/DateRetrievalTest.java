@@ -16,7 +16,7 @@ public class DateRetrievalTest
     {
         // Act
         String resultDate = DateUtil.getCurrentDate();
-        String expectedDate = LocalDate.now().format(DateUtil.DATE_FORMATTER);
+        String expectedDate = LocalDate.now(DateUtil.UTC_ZONE_ID).format(DateUtil.DATE_FORMATTER);
 
         // Assert
         assertNotNull(resultDate);
