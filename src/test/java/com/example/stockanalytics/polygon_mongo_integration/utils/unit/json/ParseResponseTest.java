@@ -18,7 +18,7 @@ public class ParseResponseTest
     private static final String TICKER_KEY = "ticker";
 
     @ParameterizedTest
-    @MethodSource("com.example.stockanalytics.polygon_mongo_integration.utils.unit.json.JsonUtilTestDataProvider#provideJsonNodeUtilTestCasesForArrayResult")
+    @MethodSource("com.example.stockanalytics.polygon_mongo_integration.utils.unit.json.TestJsonUtilDataProvider#provideJsonNodeUtilTestCasesForArrayResult")
     public void testParseResponseWithResultArray(Supplier<String> pathSupplier)
     {
         // Arrange & Act & Assert
@@ -26,7 +26,7 @@ public class ParseResponseTest
     }
     
     @ParameterizedTest
-    @MethodSource("com.example.stockanalytics.polygon_mongo_integration.utils.unit.json.JsonUtilTestDataProvider#provideJsonNodeUtilTestCasesForObjectResult")
+    @MethodSource("com.example.stockanalytics.polygon_mongo_integration.utils.unit.json.TestJsonUtilDataProvider#provideJsonNodeUtilTestCasesForObjectResult")
     public void testParseResponseWithResultObject(Supplier<String> pathSupplier)
     {
         // Arrange & Act & Assert
@@ -44,7 +44,7 @@ public class ParseResponseTest
     }
 
     @ParameterizedTest
-    @MethodSource("com.example.stockanalytics.polygon_mongo_integration.utils.unit.json.JsonUtilTestDataProvider#provideJsonNodeUtilTestCasesForTicker")
+    @MethodSource("com.example.stockanalytics.polygon_mongo_integration.utils.unit.json.TestJsonUtilDataProvider#provideJsonNodeUtilTestCasesForTicker")
     public void validateTickerResponse(Supplier<String> pathSupplier, String expectedTicker)
     {
         // Act & Assert

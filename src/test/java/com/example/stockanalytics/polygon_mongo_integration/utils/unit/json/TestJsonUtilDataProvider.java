@@ -7,7 +7,7 @@ import org.junit.jupiter.params.provider.Arguments;
 
 import com.example.stockanalytics.polygon_mongo_integration.utils.TestDataFileLoader;
 
-public class JsonUtilTestDataProvider
+public class TestJsonUtilDataProvider
 {
     private static final String COIN_TICKER = "COIN";
     private static final String DTE_TICKER = "DTE";
