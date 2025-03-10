@@ -14,6 +14,9 @@ public class EnvironmentConfig
     @Value("${polygon.tickers}")
     private List<String> tickers;
 
+    @Value("${cors.allowed.orgins}")
+    private List<String> allowedOrigins;
+
     public String getApiKey()
     {
         return apiKey;
@@ -32,5 +35,10 @@ public class EnvironmentConfig
     public void setTickers(List<String> tickers)
     {
         this.tickers = tickers;
+    }
+
+    public List<String> getAllowedOrigins()
+    {
+        return allowedOrigins;
     }
 }
