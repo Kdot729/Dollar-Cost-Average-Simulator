@@ -6,8 +6,6 @@ import com.example.stockanalytics.polygon_mongo_integration.services.polygonapi.
 import com.example.stockanalytics.polygon_mongo_integration.services.polygonapi.PolygonResponseProcessor;
 import com.example.stockanalytics.polygon_mongo_integration.services.polygonapi.urlbuilders.PolygonUrlBuilder;
 
-import jakarta.annotation.PostConstruct;
-
 public abstract class PolygonIntegration<UrlBuilder extends PolygonUrlBuilder, DocumentClass extends TickerProvider>
 {
     protected final EnvironmentConfig environmentConfig;
@@ -26,16 +24,5 @@ public abstract class PolygonIntegration<UrlBuilder extends PolygonUrlBuilder, D
         this.polygonApiService = polygonApiService;
         this.urlBuilder = urlBuilder;
         this.polygonResponseProcessor = polygonResponseProcessor;
-    }
-
-    @PostConstruct
-    protected void initialize()
-    {
-        for (String ticker : environmentConfig.getTickers())
-        {
-            String url = urlBuilder.buildPolygonURL(ticker, environmentConfig.getApiKey());
-            String responseBody = polygonApiService.fetchData(url);
-            polygonResponseProcessor.saveApiResponseToDatabase(responseBody);
-        }
     }
 }
