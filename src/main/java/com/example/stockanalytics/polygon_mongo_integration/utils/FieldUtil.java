@@ -4,8 +4,13 @@ import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.Map;
 
-public class FieldUtil
+public final class FieldUtil
 {
+    private FieldUtil()
+    {
+        throw new UnsupportedOperationException("FieldUtil cannot be instantiated");
+    }
+
     public static Map<String, Object> extractFieldsFromDocument(Object document) throws IllegalAccessException
     {
         Map<String, Object> fieldMap = new HashMap<>();

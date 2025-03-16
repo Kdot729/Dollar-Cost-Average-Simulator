@@ -2,8 +2,13 @@ package com.example.stockanalytics.polygon_mongo_integration.utils;
 
 import com.example.stockanalytics.polygon_mongo_integration.documents.TickerProvider;
 
-public class DocumentValidator
+public final class DocumentValidator
 {
+    private DocumentValidator()
+    {
+        throw new UnsupportedOperationException("DocumentValidator cannot be instantiated");
+    }
+
     public static void validateDocument(Object newDocument)
     {
         if (newDocument == null)
