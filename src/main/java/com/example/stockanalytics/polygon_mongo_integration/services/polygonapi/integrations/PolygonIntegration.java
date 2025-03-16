@@ -25,4 +25,11 @@ public abstract class PolygonIntegration<UrlBuilder extends PolygonUrlBuilder, D
         this.urlBuilder = urlBuilder;
         this.polygonResponseProcessor = polygonResponseProcessor;
     }
+
+    public void fetchAndStoreStockData(String ticker)
+    {
+        String url = urlBuilder.buildPolygonURL(ticker, environmentConfig.getApiKey());
+        String responseBody = polygonApiService.fetchData(url);
+        polygonResponseProcessor.saveApiResponseToDatabase(responseBody);
+    }
 }
