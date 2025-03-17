@@ -15,30 +15,28 @@ public final class JsonUtil
 
     public static JsonNode parseResponse(String responseBody)
     {
-        try
+        JsonNode rootNode = JsonUtil.createRootNode(responseBody);
+
+        if (rootNode == null)
         {
-            JsonNode rootNode = JsonUtil.createRootNode(responseBody);
-            JsonNode resultNode = rootNode.path("results");
-
-            if (!resultNode.isMissingNode()) 
+            return null;
+        }
+        
+        JsonNode resultNode = rootNode.path("results");
+    
+        if (!resultNode.isMissingNode()) 
+        {
+            JsonNode tickerNode = checkIfTickerExists(rootNode);
+    
+            if (tickerNode != null) 
             {
-                JsonNode tickerNode = checkIfTickerExists(rootNode);
-
-                if (tickerNode != null) 
-                {
-                    appendTickerToResults(resultNode, tickerNode);
-                }
-
-                return resultNode;
+                appendTickerToResults(resultNode, tickerNode);
             }
-
-            else
-            {
-                return null;
-            }
+    
+            return resultNode;
         }
 
-        catch (IOException error)
+        else
         {
             return null;
         }
@@ -61,14 +59,31 @@ public final class JsonUtil
         }
     }    
     
-    private static JsonNode createRootNode(String responseBody) throws IOException
+    private static JsonNode createRootNode(String responseBody)
     {
-        ObjectMapper objectMapper = new ObjectMapper();
-        return objectMapper.readTree(responseBody);
+        try
+        {
+            ObjectMapper objectMapper = new ObjectMapper();
+            return objectMapper.readTree(responseBody);
+
+        }
+
+        catch (IOException error)
+        {
+           return null;
+        }
     }
 
     public static boolean isValidNode(JsonNode node)
     {
         return node != null && !node.isNull() && node.size() > 0;
+    }
+
+    public static String extractNextUrl(String responseBody)
+    {
+        String nextUrl = "next_url";
+        JsonNode jsonNode = createRootNode(responseBody);
+
+        return jsonNode.has(nextUrl) ? jsonNode.get(nextUrl).asText(null) : null;
     }
 }
