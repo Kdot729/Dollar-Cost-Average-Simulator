@@ -17,12 +17,15 @@ import com.example.stockanalytics.polygon_mongo_integration.repositories.TickerC
 public class LatestDateQuery
 {
     private final MongoTemplate mongoTemplate;
+    private ListedDateQuery listedDateQuery;
 
     public LatestDateQuery(
-        MongoTemplate mongoTemplate
+        MongoTemplate mongoTemplate,
+        ListedDateQuery listedDateQuery
     )
     {
         this.mongoTemplate = mongoTemplate;
+        this.listedDateQuery = listedDateQuery;
     }
 
     public String getLatestIsoDate(String ticker)
@@ -46,7 +49,7 @@ public class LatestDateQuery
 
         if (mappedResults == null || mappedResults.isEmpty())
         {
-            return null;
+            return listedDateQuery.getListingDate(ticker);
         }
 
         LatestDateDTO latestDocument = mappedResults.get(0);
