@@ -5,6 +5,8 @@ import com.example.stockanalytics.polygon_mongo_integration.documents.TickerProv
 import com.example.stockanalytics.polygon_mongo_integration.services.polygonapi.PolygonApiService;
 import com.example.stockanalytics.polygon_mongo_integration.services.polygonapi.PolygonResponseProcessor;
 import com.example.stockanalytics.polygon_mongo_integration.services.polygonapi.urlbuilders.PolygonUrlBuilder;
+import com.example.stockanalytics.polygon_mongo_integration.utils.JsonUtil;
+
 
 public abstract class PolygonIntegration<UrlBuilder extends PolygonUrlBuilder, DocumentClass extends TickerProvider>
 {
@@ -29,7 +31,19 @@ public abstract class PolygonIntegration<UrlBuilder extends PolygonUrlBuilder, D
     public void fetchAndStoreStockData(String ticker)
     {
         String url = urlBuilder.buildPolygonURL(ticker, environmentConfig.getApiKey());
-        String responseBody = polygonApiService.fetchData(url);
-        polygonResponseProcessor.saveApiResponseToDatabase(responseBody);
+
+        while (url != null)
+        {
+            String responseBody = polygonApiService.fetchData(url);
+
+            polygonResponseProcessor.saveApiResponseToDatabase(responseBody);
+
+            url = JsonUtil.extractNextUrl(responseBody);
+
+            if (url != null)
+            {
+                url = urlBuilder.buildNextPolygonURL(environmentConfig.getApiKey(), url);
+            }
+        }
     }
 }
