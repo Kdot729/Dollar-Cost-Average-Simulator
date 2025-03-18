@@ -9,6 +9,8 @@ import com.example.stockanalytics.polygon_mongo_integration.services.polygonapi.
 import com.example.stockanalytics.polygon_mongo_integration.services.polygonapi.PolygonResponseProcessor;
 import com.example.stockanalytics.polygon_mongo_integration.services.polygonapi.urlbuilders.AggregateBarUrlBuilder;
 
+import io.github.resilience4j.ratelimiter.RateLimiterRegistry;
+
 @Service
 public class AggregateBarIntegration extends PolygonIntegration<AggregateBarUrlBuilder, AggregateBarDocument>
 {
@@ -16,9 +18,10 @@ public class AggregateBarIntegration extends PolygonIntegration<AggregateBarUrlB
         EnvironmentConfig environmentConfig,
         PolygonApiService polygonApiService,
         AggregateBarUrlBuilder aggregateBarUrlBuilder,
-        @Qualifier("aggregateBarResponseProcessor") PolygonResponseProcessor<AggregateBarDocument> polygonResponseProcessor
+        @Qualifier("aggregateBarResponseProcessor") PolygonResponseProcessor<AggregateBarDocument> polygonResponseProcessor,
+        RateLimiterRegistry rateLimiterRegistry
     )
     {
-        super(environmentConfig, polygonApiService, aggregateBarUrlBuilder, polygonResponseProcessor);
+        super(environmentConfig, polygonApiService, aggregateBarUrlBuilder, polygonResponseProcessor, rateLimiterRegistry);
     }
 }

@@ -9,15 +9,18 @@ import com.example.stockanalytics.polygon_mongo_integration.services.polygonapi.
 import com.example.stockanalytics.polygon_mongo_integration.services.polygonapi.PolygonResponseProcessor;
 import com.example.stockanalytics.polygon_mongo_integration.services.polygonapi.urlbuilders.DividendUrlBuilder;
 
+import io.github.resilience4j.ratelimiter.RateLimiterRegistry;
+
 @Service
 public class DividendIntegration extends PolygonIntegration<DividendUrlBuilder, DividendDocument>
 {
     public DividendIntegration(
         EnvironmentConfig environmentConfig,
         PolygonApiService polygonApiService,
-        @Qualifier("dividendResponseProcessor") PolygonResponseProcessor<DividendDocument> polygonResponseProcessor
+        @Qualifier("dividendResponseProcessor") PolygonResponseProcessor<DividendDocument> polygonResponseProcessor,
+        RateLimiterRegistry rateLimiterRegistry
     )
     {
-        super(environmentConfig, polygonApiService, new DividendUrlBuilder(), polygonResponseProcessor);
+        super(environmentConfig, polygonApiService, new DividendUrlBuilder(), polygonResponseProcessor, rateLimiterRegistry);
     }
 }
